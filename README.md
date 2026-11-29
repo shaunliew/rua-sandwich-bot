@@ -40,6 +40,10 @@ between them, and the gripper slides in from the side with one finger under the 
 taught the grab and release spots by hand and replay them with the `hebbian-rua` CLI
 (`docs/real-arm-cli/burger.py`, `taught.json`, `grasp_notes.md`).
 
+On the real arm the operator is currently **Claude Fable 5.2** running in Claude Code. It
+drives the `hebbian-rua` CLI, looks at camera photos after each move, and adjusts the grab
+and release spots while a teammate steers it by voice.
+
 ## What works today, and what does not
 
 | Thing | State |
@@ -50,7 +54,7 @@ taught the grab and release spots by hand and replay them with the `hebbian-rua`
 | Real arm: pick all four pieces from saved spots | Working |
 | Real arm: place bottom bun, patty with tomato, lettuce | Working |
 | Real arm: place the top bun | **Not reliable.** The dome bun slides off the finger on release; five tries failed |
-| Real arm driven by the Gemini agent end to end | **Not done.** The real arm replays taught spots; the Gemini flow is proven in simulation only |
+| Real arm driven by the Gemini agent end to end | **Not done.** The real arm replays taught spots, run by Claude Fable 5.2 through the CLI; the Gemini flow is proven in simulation only |
 
 The real-arm spots only hold while the cups stay taped in their marked circles.
 
