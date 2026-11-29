@@ -1,0 +1,68 @@
+{
+  "arm": "arm",
+  "overview_camera": "sim_overview",
+  "wrist_camera": "sim_wrist",
+  "slots": {
+    "bread": {
+      "A": [
+        0.1,
+        0.08
+      ],
+      "B": [
+        0.1,
+        -0.14
+      ]
+    },
+    "patty": {
+      "A": [
+        0.2,
+        0.12
+      ],
+      "B": [
+        0.24,
+        -0.08
+      ]
+    },
+    "lettuce": {
+      "A": [
+        0.16,
+        -0.08
+      ],
+      "B": [
+        0.1,
+        -0.22
+      ]
+    },
+    "tomato": {
+      "A": [
+        0.12,
+        0.18
+      ],
+      "B": [
+        0.2,
+        -0.16
+      ]
+    }
+  },
+  "plate_xy": [
+    0.22,
+    0.02
+  ],
+  "discard_xy": [
+    0.16,
+    0.0
+  ],
+  "plate_top_z_m": 0.005,
+  "slot_surface_z_m": 0.02,
+  "block_thickness_m": 0.01,
+  "pick_z_offset_m": -0.008,
+  "unstack_z_offset_m": 0.0,
+  "pick_xy_offset_m": [
+    0.0,
+    0.016
+  ],
+  "jaw_yaw_radians": 1.5708,
+  "hover_height_m": 0.07,
+  "grip_empty_threshold": 0.09,
+  "move_speed_rad_s": 0.4
+}

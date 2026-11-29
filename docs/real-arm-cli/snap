@@ -1,0 +1,4 @@
+#!/bin/sh
+# usage: snap TAG  -> saves both cameras as TAG_overhead.jpg / TAG_wrist.jpg
+S=/private/tmp/claude-501/-Users-shaunliew-Projects-rua/edfb4f69-189a-4cfe-870b-a805db76eabc/scratchpad
+$S/r camera snapshot phone_overhead --out $S/$1_overhead.jpg >/dev/null && $S/r camera snapshot wrist --out $S/$1_wrist.jpg >/dev/null && echo saved $1

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /Users/shaunliew/.cache/uv/archive-v0/5on6gunxd4ryIP_8/bin/hebbian-rua "$@"

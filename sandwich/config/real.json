@@ -1,0 +1,105 @@
+{
+  "arm": "arm",
+  "overview_camera": "phone_overhead",
+  "wrist_camera": "wrist",
+  "slots": {
+    "bread": {
+      "A": [
+        0.2445,
+        0.1745
+      ],
+      "B": [
+        0.238,
+        -0.1916
+      ]
+    },
+    "patty": {
+      "A": [
+        0.3354,
+        0.1394
+      ]
+    },
+    "lettuce": {
+      "A": [
+        0.3568,
+        -0.0355
+      ]
+    }
+  },
+  "slot_pick_z_m": {
+    "bread": {
+      "A": 0.0665,
+      "B": 0.0669
+    },
+    "patty": {
+      "A": 0.0586
+    },
+    "lettuce": {
+      "A": 0.0647
+    }
+  },
+  "slot_approach": {
+    "bread": {
+      "A": [0.751, 0.6371, -0.1736],
+      "B": [0.7098, -0.6827, -0.1736]
+    },
+    "patty": {
+      "A": [0.8913, 0.4189, -0.1736]
+    },
+    "lettuce": {
+      "A": [0.9339, -0.1043, -0.342]
+    }
+  },
+  "slot_yaw_radians": {
+    "bread": {
+      "A": -1.5708,
+      "B": 0.0
+    },
+    "patty": {
+      "A": -1.5708
+    },
+    "lettuce": {
+      "A": 3.1416
+    }
+  },
+  "allow_single_slot": true,
+  "allow_missing_ingredients": true,
+  "default_approach": null,
+  "plate_xy": [
+    0.2622,
+    0.0196
+  ],
+  "discard_xy": [
+    0.18,
+    -0.12
+  ],
+  "plate_top_z_m": -0.0128,
+  "slot_surface_z_m": 0.0642,
+  "block_thickness_m": 0.01,
+  "ingredient_thickness_m": {
+    "bread": 0.017,
+    "patty": 0.005,
+    "lettuce": 0.003
+  },
+  "pick_z_offset_m": 0.0,
+  "unstack_z_offset_m": 0.002,
+  "pick_xy_offset_m": [
+    0.0,
+    0.0
+  ],
+  "jaw_yaw_radians": 1.5707963267948966,
+  "place_clearance_m": 0.008,
+  "discard_release_z_m": 0.04,
+  "hover_height_m": 0.08,
+  "max_layers": 4,
+  "grip_empty_threshold": 0.018,
+  "grip_open_min": 0.794,
+  "move_speed_rad_s": 0.3,
+  "home_speed_rad_s": 0.15,
+  "scene_notes": "Ingredients are placed on top between two cups. Build the burger on the middle plate. No discard plate.",
+  "plate_approach": [
+    0.0695034084574963,
+    0.005936483976671286,
+    -0.9975640502598242
+  ]
+}

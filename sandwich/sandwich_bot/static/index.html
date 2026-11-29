@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandwich Bot</title>
+<style>
+  :root { --bg: #fffaf2; --card: #f6ede0; --fg: #2b2118; --accent: #c8752a; --danger: #c62828; --muted: #7a6b5c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1d1814; --card: #2a221c; --fg: #f4ece2; --muted: #b5a48f; }
+  }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+         font: 17px/1.4 system-ui, sans-serif; max-width: 500px; margin-inline: auto; }
+  h1 { font-size: 26px; margin: 4px 0 4px; }
+  .subtitle { font-size: 13px; color: var(--muted); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--card); color: var(--fg); }
+  .pill.idle { background: #dff3e4; color: #1b5e20; }
+  .pill.busy { background: #ffe8cc; color: #8d4700; }
+  .pill.waiting_reset { background: #e3edf7; color: #1a4b7c; }
+  .pill.paused { background: #fde0e0; color: #9c1c1c; }
+  @media (prefers-color-scheme: dark) {
+    .pill.idle { background: #1e3a26; color: #9ce6b0; }
+    .pill.busy { background: #4a2e10; color: #ffca8a; }
+    .pill.waiting_reset { background: #1b314a; color: #9ecbff; }
+    .pill.paused { background: #4a1c1c; color: #ff9e9e; }
+  }
+  h2 { font-size: 17px; margin: 18px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  button { display: block; width: 100%; margin: 0 0 10px; padding: 14px 16px; font-size: 18px; font-weight: 600;
+           border: 0; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; }
+  button small { display: block; font-size: 13px; font-weight: 400; opacity: .88; }
+  button:disabled { opacity: .45; cursor: default; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px; margin: 12px 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+          background: var(--bg); border: 2px solid transparent; font-size: 15px; cursor: pointer; }
+  .chip input { accent-color: var(--accent); width: 18px; height: 18px; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px;
+                     border-radius: 10px; border: 1px solid var(--muted); background: var(--bg); color: var(--fg); margin-bottom: 10px; }
+  .danger { background: var(--danger); }
+  .quick-mod { padding: 10px 12px; font-size: 15px; margin-bottom: 8px; background: #9c2b23; }
+  #status { font-size: 22px; font-weight: 700; margin-top: 14px; min-height: 1.6em; }
+  #step { color: var(--muted); font-size: 16px; margin-bottom: 10px; }
+  #mod-box { display: none; border: 2px solid var(--danger); }
+  #mod-feedback { font-size: 14px; color: var(--danger); min-height: 1.2em; }
+</style>
+</head>
+<body>
+<h1>🍔 Sandwich Bot</h1>
+<div class="subtitle">
+  <span>SO-101 Arm · Gemini 4 Vision · Live Interrupts</span>
+  <span id="station-pill" class="pill">Checking station…</span>
+</div>
+
+<div id="status" role="status"></div>
+<div id="step"></div>
+
+<div id="mod-box" class="card">
+  <h2 style="margin-top:0;color:var(--danger)">⚡ Stop &amp; Change Mid-Build</h2>
+  <button class="quick-mod" onclick="sendModify('Stop! Remove lettuce and add tomato instead')">
+    Stop! Remove lettuce → Add tomato
+  </button>
+  <button class="quick-mod" onclick="sendModify('Add tomato to the burger')">
+    + Add tomato
+  </button>
+  <button class="quick-mod" onclick="sendModify('Remove the top layer from the burger')">
+    Remove top layer
+  </button>
+  <input id="mod-text" type="text" placeholder="Or type any change (e.g. no lettuce, add tomato)">
+  <button class="danger" onclick="sendModify(document.getElementById('mod-text').value)">
+    ⚡ Stop Arm &amp; Update Order
+  </button>
+  <div id="mod-feedback"></div>
+</div>
+
+<h2>Presets</h2>
+<div id="menu"></div>
+
+<h2>Custom Burger</h2>
+<div class="card">
+  <div class="chips" id="fillings"></div>
+  <input id="custom-text" type="text" placeholder="Optional custom request (e.g. patty + tomato, no lettuce)">
+  <button id="custom-btn" onclick="orderCustom()">Order Custom Burger</button>
+</div>
+
+<script>
+const labels = {
+  queued: "In the queue…",
+  making: "Building your burger…",
+  ready: "Ready! Come and collect it 🎉",
+  incomplete: "Sorry, we could not finish it."
+};
+const statusEl = document.getElementById("status");
+const stepEl = document.getElementById("step");
+const modBox = document.getElementById("mod-box");
+const modFeedback = document.getElementById("mod-feedback");
+const stationPill = document.getElementById("station-pill");
+const stationLabels = {
+  idle: "Kitchen: Ready",
+  busy: "Kitchen: Building",
+  waiting_reset: "Kitchen: Refill & Reset",
+  paused: "Kitchen: Paused"
+};
+let timer = null;
+let activeOrderId = null;
+
+async function pollStation() {
+  try {
+    const res = await fetch("/station");
+    if (!res.ok) throw new Error("station error");
+    const { state } = await res.json();
+    stationPill.className = `pill ${state}`;
+    stationPill.textContent = stationLabels[state] ?? `Kitchen: ${state}`;
+  } catch {
+    stationPill.className = "pill paused";
+    stationPill.textContent = "Kitchen: Offline";
+  }
+}
+
+async function loadMenu() {
+  try {
+    const [items, fillings] = await Promise.all([
+      fetch("/menu").then(r => r.json()),
+      fetch("/fillings").then(r => r.json())
+    ]);
+    const menu = document.getElementById("menu");
+    for (const item of items) {
+      const button = document.createElement("button");
+      button.className = "order-btn";
+      button.textContent = item.name;
+      const small = document.createElement("small");
+      small.textContent = item.layers.join(" · ");
+      button.append(small);
+      button.onclick = () => placeOrder({ item: item.id });
+      menu.append(button);
+    }
+    const fillingsEl = document.getElementById("fillings");
+    for (const f of fillings) {
+      const label = document.createElement("label");
+      label.className = "chip";
+      label.innerHTML = `<input type="checkbox" value="${f}" ${f === "patty" ? "checked" : ""}> ${f}`;
+      fillingsEl.append(label);
+    }
+  } catch {
+    statusEl.textContent = "Could not load menu from server.";
+  }
+}
+
+function orderCustom() {
+  const checked = [...document.querySelectorAll("#fillings input:checked")].map(i => i.value);
+  const text = document.getElementById("custom-text").value.trim();
+  if (checked.length > 0) {
+    placeOrder({ fillings: checked, request: text || null });
+  } else if (text) {
+    placeOrder({ request: text });
+  } else {
+    statusEl.textContent = "Pick at least one filling or type a request.";
+  }
+}
+
+async function placeOrder(payload) {
+  setOrderButtonsDisabled(true);
+  modFeedback.textContent = "";
+  const response = await fetch("/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) {
+    statusEl.textContent = "Could not place the order.";
+    return setOrderButtonsDisabled(false);
+  }
+  const { id } = await response.json();
+  activeOrderId = id;
+  clearInterval(timer);
+  timer = setInterval(() => poll(id), 1500);
+  poll(id);
+}
+
+async function sendModify(instruction) {
+  const text = (instruction || "").trim();
+  if (!activeOrderId || !text) return;
+  modFeedback.textContent = "Sending stop & update…";
+  const response = await fetch(`/orders/${activeOrderId}/modify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ instruction: text })
+  });
+  if (response.ok) {
+    modFeedback.textContent = `Sent: "${text}"`;
+    document.getElementById("mod-text").value = "";
+    poll(activeOrderId);
+  } else {
+    modFeedback.textContent = "Could not modify order.";
+  }
+}
+
+async function poll(id) {
+  const response = await fetch(`/orders/${id}`);
+  if (!response.ok) {
+    statusEl.textContent = "Lost the order.";
+    modBox.style.display = "none";
+    clearInterval(timer);
+    return setOrderButtonsDisabled(false);
+  }
+  const { status, step } = await response.json();
+  statusEl.textContent = `Order ${id}: ${labels[status] ?? status}`;
+  stepEl.textContent = step ? `Live: ${step}` : "";
+  const active = status === "queued" || status === "making";
+  modBox.style.display = active ? "block" : "none";
+  if (!active) {
+    clearInterval(timer);
+    activeOrderId = null;
+    setOrderButtonsDisabled(false);
+  }
+}
+
+function setOrderButtonsDisabled(disabled) {
+  document.querySelectorAll(".order-btn, #custom-btn").forEach(b => b.disabled = disabled);
+}
+
+loadMenu();
+pollStation();
+setInterval(pollStation, 3000);
+</script>
+</body>
+</html>

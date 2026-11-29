@@ -1,0 +1,52 @@
+{
+  "arm": "arm",
+  "overview_camera": "overview",
+  "wrist_camera": "wrist",
+  "slots": {
+    "bread": {
+      "A": [0.10, 0.08],
+      "B": [0.10, -0.14]
+    },
+    "patty": {
+      "A": [0.20, 0.12],
+      "B": [0.24, -0.08]
+    },
+    "lettuce": {
+      "A": [0.16, -0.08],
+      "B": [0.10, -0.22]
+    },
+    "tomato": {
+      "A": [0.12, 0.18],
+      "B": [0.20, -0.16]
+    }
+  },
+  "slot_pick_z_m": {
+    "bread": { "A": 0.020, "B": 0.020 },
+    "patty": { "A": 0.020, "B": 0.020 },
+    "lettuce": { "A": 0.020, "B": 0.020 },
+    "tomato": { "A": 0.020, "B": 0.020 }
+  },
+  "plate_xy": [0.22, 0.02],
+  "discard_xy": [0.16, 0.00],
+  "plate_top_z_m": 0.012,
+  "slot_surface_z_m": 0.020,
+  "block_thickness_m": 0.010,
+  "ingredient_thickness_m": {
+    "bread": 0.012,
+    "patty": 0.010,
+    "lettuce": 0.012,
+    "tomato": 0.009
+  },
+  "pick_z_offset_m": 0.0,
+  "unstack_z_offset_m": 0.002,
+  "pick_xy_offset_m": [0.0, 0.0],
+  "jaw_yaw_radians": 1.5708,
+  "place_clearance_m": 0.008,
+  "discard_release_z_m": 0.032,
+  "hover_height_m": 0.09,
+  "grip_empty_threshold": 0.10,
+  "grip_open_min": 0.80,
+  "move_speed_rad_s": 0.30,
+  "home_speed_rad_s": 0.15,
+  "scene_notes": "Ingredients sit on small plates taped BLUE (slot A) and ORANGE (slot B). Build the burger on the white center plate; rejected/removed ingredients go to the red-taped discard plate."
+}

@@ -1,0 +1,8 @@
+main/pager_config.h
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+*.bin
+*.elf
+*.map
