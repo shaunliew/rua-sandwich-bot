@@ -1,6 +1,6 @@
 # Physical SO-101 Arm Setup & Calibration Guide (Sunday)
 
-This guide gets you from unboxing/clamping a real SO-101 arm to running **live Gemini 4 + AI Passport** orders in ~15–20 minutes — including when your real ingredients sit on **plates/dishes** instead of identical sim holders.
+This guide gets you from unboxing/clamping a real SO-101 arm to running **live Gemini 4** orders in ~15–20 minutes — including when your real ingredients sit on **plates/dishes** instead of identical sim holders.
 
 ---
 
@@ -22,7 +22,7 @@ This guide gets you from unboxing/clamping a real SO-101 arm to running **live G
 ## Sunday Step 1 — Clamp Arm, Power & Servo Calibration (Torque OFF)
 
 1. Clamp the SO-101 base firmly to the table. Plug in **12 V power** and **USB** to your Mac.
-2. Find the arm's USB port (don't confuse it with the AI Passport!):
+2. Find the arm's USB port:
    ```sh
    ls /dev/cu.usb*
    ```
@@ -121,18 +121,17 @@ uv run python -m sandwich_bot.calibrate test-pick \
 
 ---
 
-## Sunday Step 6 — Run Full Orders (Scripted First, Then Live Gemini + Passport!)
+## Sunday Step 6 — Run Full Orders (Scripted First, Then Live Gemini)
 
 1. **1–2 scripted dry runs** (proves mechanical reliability with zero LLM latency):
    ```sh
    uv run python -m sandwich_bot --mode scripted --settings config/real.json
    ```
-2. **Switch to live Gemini 4 (`gemini-4-hydrogen`) + AI Passport:**
+2. **Switch to live Gemini 4 (`gemini-4-hydrogen`):**
    ```sh
    uv run python -m sandwich_bot --mode gemini --settings config/real.json
    ```
-   - Connect Mac + AI Passport to your **iPhone hotspot**.
-   - Order from the **AI Passport** (`UP/DOWN` 5 presets, `OK` order, `OK` mid-build to stop & swap!) or scan/open `http://<mac-ip>:8000/` on a judge's phone.
+   - Scan or open `http://<mac-ip>:8000/` on a judge's phone.
    - After each order, clear the plate, refill ingredients, and run `curl -X POST localhost:8000/reset`.
 
 ---

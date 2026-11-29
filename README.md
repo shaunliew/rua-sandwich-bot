@@ -1,7 +1,7 @@
 # Sandwich Bot
 
-Order a sandwich from your phone or a wearable buzzer; one SO-101 arm builds it,
-checking each layer with its camera; the buzzer chimes when it's ready.
+Order a sandwich from your phone; one SO-101 arm builds it, checking each layer with
+its camera.
 
 Built for the Hebbian Robotics x Google DeepMind RUA hackathon (Singapore, 2026-11-29)
 with the [Hebbian RUA SDK](https://github.com/Hebbian-Robotics/rua) and Gemini 4.
@@ -9,9 +9,7 @@ with the [Hebbian RUA SDK](https://github.com/Hebbian-Robotics/rua) and Gemini 4
 | Folder | What |
 |---|---|
 | `sandwich/` | Order API, phone order page, Gemini agent and arm motions |
-| `passport-pager/` | FoloToy AI Passport firmware: order with buttons, chime when ready |
 | `docs/real-arm-cli/` | Real-arm recipe: hand-taught spots, replay script, grasp notes |
-| `docs/PLAN.md` | Hackathon plan, shopping list, schedule |
 
 ## What we built
 
@@ -19,22 +17,17 @@ with the [Hebbian RUA SDK](https://github.com/Hebbian-Robotics/rua) and Gemini 4
 API. Five presets (Classic, Tomato, The Works, Veggie, Plain) or a custom burger of up to
 three fillings. An order can be changed while it is being made.
 
-**2. A pager you can order from.** Custom firmware for the FoloToy AI Passport (ESP32-C3),
-in `passport-pager/`. Pick a burger with the buttons, watch pixel-art build progress, change
-the order mid-build, and hear a chime when the burger is ready. It talks to the order server
-over Wi-Fi.
-
-**3. Two ways to make the burger.**
+**2. Two ways to make the burger.**
 - *Scripted:* fixed pick-and-place steps through the RUA SDK. No AI needed.
 - *Gemini:* Gemini 4 gets high-level tools (pick, place, discard, look) and a fresh camera
   photo after every placement. It refuses to report "ready" when a layer is missing. A
   mid-build change stops the arm with RUA's stop command, drops or removes the unwanted
   piece, and Gemini replans from a new photo.
 
-**4. A simulated kitchen.** A MuJoCo scene (`sandwich/sim`) with ingredient blocks in random
+**3. A simulated kitchen.** A MuJoCo scene (`sandwich/sim`) with ingredient blocks in random
 slots, so the whole flow can be tested without the arm.
 
-**5. The real arm.** On the SO-101 we could not grab flat food from above: the fingers hit
+**4. The real arm.** On the SO-101 we could not grab flat food from above: the fingers hit
 the table. The fix was a physical one. Each piece sits on two taped paper cups with a gap
 between them, and the gripper slides in from the side with one finger under the food. We
 taught the grab and release spots by hand and replay them with the `hebbian-rua` CLI
@@ -50,7 +43,6 @@ and release spots while a teammate steers it by voice.
 |---|---|
 | Order server, phone page, scripted and Gemini makers | Working in simulation, 86 tests pass |
 | Mid-build stop and replan with live Gemini 4 | Working in simulation |
-| Pager firmware: order, progress, mid-build change, chime | Working on the device |
 | Real arm: pick all four pieces from saved spots | Working |
 | Real arm: place bottom bun, patty with tomato, lettuce | Working |
 | Real arm: place the top bun | **Not reliable.** The dome bun slides off the finger on release; five tries failed |
@@ -60,8 +52,8 @@ The real-arm spots only hold while the cups stay taped in their marked circles.
 
 ## Timeline
 
-- **Before the event (26-28 Nov 2026):** plan, order server, simulated kitchen, scripted and
-  Gemini makers, and the pager firmware, all tested in simulation.
+- **Before the event (26-28 Nov 2026):** plan, order server, simulated kitchen, and the scripted
+  and Gemini makers, all tested in simulation.
 - **Hackathon day (29 Nov 2026):** real SO-101 bring-up, the cup-rail fixture, side-grasp
   recipe, hand-taught spots and replay script, tomato and custom orders, calibration and
   motion changes for the real table.
@@ -72,7 +64,7 @@ Clone [Hebbian-Robotics/rua](https://github.com/Hebbian-Robotics/rua) next to th
 (`../rua`); the MuJoCo simulator and station run from there. Copy `.env.example` to `.env`
 and fill in the keys.
 
-### Teammates: first-time setup (no passport or arm needed)
+### Teammates: first-time setup (no arm needed)
 
 **Using a coding agent (Antigravity, Gemini CLI, Codex, Claude Code)?** Open this repo in it
 and say: *"Set up and run the sandwich bot sim by following docs/SETUP.md."* The guide has
@@ -89,7 +81,7 @@ Doing it by hand, in short (full steps in `docs/SETUP.md`):
 4. No LiveKit keys or FFmpeg? Add `--local-only-no-remote-cameras --no-recording` right
    after `serve` in step 1 below. The cameras still give snapshots, which is all this app
    and Gemini use; you only lose live video in the viewer.
-5. Order with the phone page (http://127.0.0.1:8000/) or `curl` instead of the passport.
+5. Order with the phone page (http://127.0.0.1:8000/) or `curl`.
    Each sim start has food for ONE burger: restart steps 1-3 for the next one.
 
 ## Run the sandwich bot (MuJoCo sim)

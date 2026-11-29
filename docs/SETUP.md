@@ -1,7 +1,7 @@
 # Setup: run the sandwich bot in the simulator
 
 For teammates and their coding agents (Antigravity, Gemini CLI, Codex, Claude Code).
-No robot arm and no AI Passport needed: orders come from a web page or `curl`.
+No robot arm needed: orders come from a web page or `curl`.
 
 **Agent instructions:** run the steps in order. After each step, run its **Check** and
 stop to report if it fails; do not skip ahead. Ask the person before installing system

@@ -199,7 +199,6 @@ def create_app(
         order = book.get(order_id)
         if order is None:
             raise HTTPException(404, "unknown order")
-        # Keep response compact (<256 bytes) for the ESP32-C3 pager's fixed HTTP buffer.
         return {
             "status": order.status,
             "step": order.step,

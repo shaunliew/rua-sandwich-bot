@@ -1,7 +1,6 @@
 # secrets
 .env
-# local-only: firmware backup of Shaun's passport, machine-specific skill links
-passport-backup/
+# local-only: machine-specific skill links
 .agents/skills/
 .claude/skills/
 # python / build output
@@ -10,8 +9,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
-passport-pager/build/
-passport-pager/sdkconfig
-passport-pager/managed_components/
 .DS_Store
 .superpowers/

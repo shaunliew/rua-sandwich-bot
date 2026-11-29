@@ -103,7 +103,7 @@ def main() -> None:
     parser.add_argument(
         "--host", default="0.0.0.0", help="0.0.0.0 so phones on the hotspot can order"
     )
-    parser.add_argument("--port", type=int, default=8000)  # the passport pager calls :8000
+    parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--model", default="gemini-4-hydrogen")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
